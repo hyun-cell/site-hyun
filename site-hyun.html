@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Show HYUN - Ingressos</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(pink, purple);
+text-align:center;
+color:white;
+}
+
+.caixa{
+
+background:white;
+color:black;
+
+width:500px;
+
+margin:auto;
+
+padding:20px;
+
+border-radius:20px;
+
+}
+
+button{
+
+padding:10px;
+margin:5px;
+border:none;
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+.setorBtn{
+
+background:purple;
+color:white;
+
+}
+
+.assento{
+
+background:lightgray;
+
+}
+
+.vip{
+
+background:gold;
+
+}
+
+.pista{
+
+background:pink;
+
+}
+
+.arquibancada{
+
+background:lightblue;
+
+}
+
+.comprar{
+
+background:green;
+color:white;
+font-size:18px;
+
+}
+
+.ingresso{
+
+background:white;
+
+color:black;
+
+margin:10px;
+
+padding:10px;
+
+border-radius:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+
+SHOW KPOP HYUN 🎤
+
+</h1>
+
+<h2>
+
+Dinheiro Fake:
+
+<span id="saldo">
+
+500
+
+</span>
+
+💰
+
+</h2>
+
+<div class="caixa">
+
+<h2>
+
+Escolha o setor
+
+</h2>
+
+<button class="setorBtn" onclick="setorEscolhido('Pista',50)">
+
+Pista 50💰
+
+</button>
+
+<button class="setorBtn" onclick="setorEscolhido('Arquibancada',30)">
+
+Arquibancada 30💰
+
+</button>
+
+<button class="setorBtn" onclick="setorEscolhido('VIP',100)">
+
+VIP 100💰
+
+</button>
+
+<h2>
+
+Escolha o Assento
+
+</h2>
+
+<div id="assentos">
+
+</div>
+
+<br>
+
+<button class="comprar" onclick="comprar()">
+
+Comprar
+
+</button>
+
+</div>
+
+<h2>
+
+🎟️ Galeria de Ingressos
+
+</h2>
+
+<div id="galeria">
+
+</div>
+
+<script>
+
+let saldo = 500
+
+let setor=""
+
+let preco=0
+
+let assento=""
+
+function setorEscolhido(s,p){
+
+setor=s
+
+preco=p
+
+criarAssentos()
+
+}
+
+function criarAssentos(){
+
+let area=
+document.getElementById("assentos")
+
+area.innerHTML=""
+
+for(let i=1;i<=12;i++){
+
+let b=
+document.createElement("button")
+
+b.innerHTML="A"+i
+
+b.className="assento"
+
+b.onclick=function(){
+
+assento="A"+i
+
+}
+
+area.appendChild(b)
+
+}
+
+}
+
+function comprar(){
+
+if(setor==""){
+
+alert("Escolha setor")
+
+return
+
+}
+
+if(assento==""){
+
+alert("Escolha assento")
+
+return
+
+}
+
+if(saldo<preco){
+
+alert("Sem dinheiro fake")
+
+return
+
+}
+
+saldo-=preco
+
+document.getElementById("saldo")
+.innerHTML=saldo
+
+let g=
+document.getElementById("galeria")
+
+let div=
+document.createElement("div")
+
+div.className="ingresso"
+
+div.innerHTML=
+
+"SHOW HYUN<br>"+
+"Setor:"+setor+"<br>"+
+"Assento:"+assento+"<br>"+
+"Pago com dinheiro fake 💰"
+
+g.appendChild(div)
+
+}
+
+</script>
+
+</body>
+
+</html>
